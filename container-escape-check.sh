@@ -1,5 +1,21 @@
 #!/bin/bash
 
+# Parse command line arguments
+FORCE_MODE=0
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -f|--force)
+            FORCE_MODE=1
+            shift
+            ;;
+        *)
+            echo "Unknown option: $1"
+            echo "Usage: $0 [-f|--force]"
+            echo "  -f, --force    Skip container environment check"
+            exit 1
+            ;;
+    esac
+done
 
 echo -e ""
 echo -e "\033[34m=============================================================\033[0m"
@@ -108,8 +124,13 @@ CheckTheCurrentEnvironment(){
     fi
 
     if [ $IsContainer -eq 0 ];then
-        echo -e "\033[31m[-] Not currently a container environment.\033[0m"
-        exit 1
+        if [ $FORCE_MODE -eq 1 ];then
+            echo -e "\033[93m[!] Not currently a container environment, but force mode is enabled. Continuing checks...\033[0m"
+            VulnerabilityExists=0
+        else
+            echo -e "\033[31m[-] Not currently a container environment.\033[0m"
+            exit 1
+        fi
     else
         echo -e "\033[33m[!] Currently in a container, checking ......\033[0m"
         VulnerabilityExists=0

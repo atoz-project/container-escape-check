@@ -43,6 +43,12 @@ chmod +x container-escape-check.sh
 ./container-escape-check.sh
 ```
 
+如果需要跳过容器环境检查（用于测试目的），可以使用 `-f` 或 `--force` 参数：
+
+```
+./container-escape-check.sh --force
+```
+
 ![](./img.png)
 
 如果感觉还不错，记得给项目点个小星星(star) ✨
@@ -50,6 +56,7 @@ chmod +x container-escape-check.sh
 # ⚠️ 注意：
 
 * 这个脚本需要在 Docker 容器中运行
+* 可以使用 `-f` 或 `--force` 参数跳过容器环境检查（如有需要）
 * 这里的检测方法大多是基于我自己的经验，可能会存在检测误检或者漏检的情况，如果您发现了这种情况，欢迎提 Issue
 * 由于有的逃逸方法需要根据目标 Docker 的版本去判断，这里我暂时还没想到从容器内部获取 Docker 版本的方法，因此脚本暂时还不支持这块儿的检测。
 

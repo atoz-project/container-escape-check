@@ -43,6 +43,12 @@ chmod +x container-escape-check.sh
 ./container-escape-check.sh
 ```
 
+If you want to skip the container environment check (for testing purposes), use the `-f` or `--force` parameter:
+
+```
+./container-escape-check.sh --force
+```
+
 ![](./img.png)
 
 If it feels good, remember to give the project a little star ✨
@@ -50,6 +56,7 @@ If it feels good, remember to give the project a little star ✨
 # ⚠️ Notes
 
 * This script needs to be run inside the docker container.
+* You can use the `-f` or `--force` parameter to skip the container environment check if needed.
 * Most of the detection methods here are based on my experience, and there may be false positives or omissions. If you find these problems, please submit an Issue.
 * Some escape methods need to be judged according to the Docker version. I haven't thought of a way to get the Docker version from inside the container, so the script does not support the detection of this method yet.
 
